@@ -143,10 +143,16 @@
   }
 
   .card-price {
-    @apply font-sans text-2xl;
+    @apply font-sans text-2xl font-medium;
   }
 
   .footer-link-headline {
     @apply font-sans text-xl;
+  }
+}
+
+@layer utilities {
+  .padding-container {
+    @apply lg:px-24 px-6;
   }
 }

@@ -8,6 +8,7 @@ type Props = {
   className?: string;
   variant: "primary" | "secondary";
   size?: "small" | "full";
+  logo?: true | false;
   href: LinkProps["href"];
   text: string;
 };
@@ -15,7 +16,8 @@ type Props = {
 const PrimaryButton = ({
   className = "",
   variant,
-  size,
+  logo = true,
+  size = "small",
   href,
   text,
 }: Props) => {
@@ -23,7 +25,7 @@ const PrimaryButton = ({
     size === "small" ? "min-w-[190px]" : size === "full" ? "w-full" : "";
   const variantClass = variant === "primary" ? "default" : "outline";
   return (
-    <Link href={href}>
+    <Link href={href} className="cursor-pointer">
       <Button
         variant={variantClass}
         className={cn(
@@ -33,7 +35,7 @@ const PrimaryButton = ({
         )}
       >
         {text}
-        {variant === "primary" && <ArrowRight size={16} />}
+        {variant === "primary" || (logo && <ArrowRight size={16} />)}
       </Button>
     </Link>
   );
