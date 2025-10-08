@@ -9,13 +9,26 @@ import {
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { links } from "@/constants/siteConfig";
+import { usePathname } from "next/navigation";
+import useScrollY from "@/hooks/useScroll";
 
 const NavbarMobile = () => {
+  const pathname = usePathname();
+  const scroll = useScrollY();
   return (
     <Sheet>
       <SheetTrigger asChild className="md:hidden">
         <Button variant="ghost">
-          <Menu size={20} color="white" />
+          <Menu
+            size={20}
+            color={
+              pathname === "/"
+                ? scroll > 0
+                  ? "black" // Home + scrolled
+                  : "white" // Home + non-scrolled
+                : "black" // Rentals (always black)
+            }
+          />
         </Button>
       </SheetTrigger>
       <SheetContent>

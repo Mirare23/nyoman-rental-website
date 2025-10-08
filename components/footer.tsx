@@ -1,6 +1,7 @@
 import type React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { generateWhatsappLink } from "@/lib/utils";
 
 function SocialIcon({
   label,
@@ -116,22 +117,22 @@ export function Footer() {
             </h2>
             <ul className="grid gap-4 text-white/70">
               <li>
-                <Link href="#" className="hover:underline">
+                <Link href="/" className="hover:underline">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:underline">
+                <Link href="/#about" className="hover:underline">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:underline">
+                <Link href="/rentals" className="hover:underline">
                   Our Catalog
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:underline">
+                <Link href={generateWhatsappLink()} className="hover:underline">
                   Contact Us
                 </Link>
               </li>
@@ -148,13 +149,8 @@ export function Footer() {
             </h2>
             <ul className="grid gap-4 text-white/70">
               <li>
-                <a href="tel:+6289679221346" className="hover:underline">
+                <a href={generateWhatsappLink()} className="hover:underline">
                   0896 7922 1346
-                </a>
-              </li>
-              <li>
-                <a href="tel:+6281337339479" className="hover:underline">
-                  0813 3733 9479
                 </a>
               </li>
               <li>

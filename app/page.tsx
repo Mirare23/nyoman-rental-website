@@ -3,13 +3,14 @@ import GalleryHero from "@/components/GalleryHero";
 import ProductCard from "@/components/ProductCard";
 import TestimonialSwiper from "@/components/TestimonialSwiper";
 import { vehicles } from "@/constants/vehicle";
+import { generateWhatsappLink } from "@/lib/utils";
 
 export default function Home() {
   return (
     <main>
       <section className="h-screen flex flex-col justify-center items-start relative lg:gap-[24px] gap-3">
         <GalleryHero />
-        <div className="flex flex-col z-50 padding-container">
+        <div className="flex flex-col z-10 padding-container">
           <span className="geist-mono-headline text-white">
             Rent anytime with 24-hour pickup and return
           </span>
@@ -24,13 +25,13 @@ export default function Home() {
           </p>
           <div className="flex max-md:flex-col gap-[18px] lg:mt-[24px] mt-[12px]">
             <PrimaryButton
-              href={"/rent"}
+              href={"/rentals"}
               text="Rent Your Bike"
               logo={true}
               variant="primary"
             />
             <PrimaryButton
-              href={"/rent"}
+              href={generateWhatsappLink()}
               text="Contact Us"
               variant="secondary"
             />
@@ -74,15 +75,15 @@ export default function Home() {
             />
           ))}
         </div>
-        <div className="flex justify-between lg:mt-[65px] mt-[32px]">
+        <div className="flex max-lg:flex-col-reverse max-lg:gap-10 justify-between lg:mt-[65px] mt-[32px]">
           <p className="paragraph max-w-[379px]">
             View the full catalog to see all available motorbikes, complete with
             daily, weekly, and monthly rates. Find the model that fits your trip
             and budget best.
           </p>
           <PrimaryButton
-            href={"/rent"}
-            text="Rent Your Bike"
+            href={"/rentals"}
+            text="View All Bikes"
             logo={false}
             variant="primary"
           />
@@ -92,7 +93,7 @@ export default function Home() {
         id="about"
         className="flex justify-between bg-[url('/background.png')] bg-cover h-[600px] mt-[100px]"
       >
-        <div className="flex padding-container justify-between py-[80px] w-full">
+        <div className="flex max-lg:flex-col padding-container justify-between py-[80px] w-full">
           <div className="flex flex-col gap-6 w-full">
             <h2 className="geist-mono-headline text-white">About Us</h2>
             <span className="geist-sans-headline text-white max-w-[454px]">
@@ -109,7 +110,7 @@ export default function Home() {
               Bali.
             </p>
             <PrimaryButton
-              href={"/about"}
+              href={generateWhatsappLink()}
               className="self-start"
               text="Contact Us"
               logo={false}

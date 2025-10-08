@@ -7,6 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { generateCarWhatsappLink } from "@/lib/utils";
 
 type ProductCardProps = {
   name: string;
@@ -35,8 +36,8 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
           navigation={{ enabled: true }}
           pagination={{ clickable: true }}
           slidesPerView={1}
-          allowTouchMove={false}
-          simulateTouch={false}
+          allowTouchMove={true}
+          simulateTouch={true}
           noSwiping={true}
           className="w-full max-w-[374px] h-[281px]"
         >
@@ -50,7 +51,7 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
                 alt={`${name} image ${idx + 1}`}
                 width={700}
                 height={400}
-                className="max-w-[374px] h-[281px] object-contain"
+                className="max-w-[374px] max-lg:max-w-[270px] h-[281px] object-contain"
               />
             </SwiperSlide>
           ))}
@@ -69,7 +70,7 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
       </div>
       <PrimaryButton
         logo={false}
-        href={"/"}
+        href={generateCarWhatsappLink(name)}
         variant="primary"
         size="full"
         text="Rent This Bike"

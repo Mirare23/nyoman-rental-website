@@ -14,5 +14,5 @@ export const links = [
 ];
 
 export const siteConfig = {
-  whatsapp: "6281237033470",
+  whatsapp: "6289679221346",
 };
