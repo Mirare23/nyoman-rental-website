@@ -1,30 +1,40 @@
 import PrimaryButton from "@/components/button";
+import GalleryHero from "@/components/GalleryHero";
 import ProductCard from "@/components/ProductCard";
 import TestimonialSwiper from "@/components/TestimonialSwiper";
+import { vehicles } from "@/constants/vehicle";
 
 export default function Home() {
   return (
     <main>
-      <section className="h-screen flex flex-col justify-center items-start bg-[url('/background.png')] bg-cover padding-container lg:gap-[24px] gap-3">
-        <span className="geist-mono-headline text-white">
-          Rent anytime with 24-hour pickup and return
-        </span>
-        <h1 className="geist-sans-cta-headline text-white max-w-[739px]">
-          Quality motorbikes, fair prices, and reliable service for your Bali
-          adventure.
-        </h1>
-        <p className="paragraph text-white max-w-[400px] lg:mt-[24px] mt-[12px]">
-          Nyoman Bali Rental offers daily and long term motorbike rentals. You
-          get easy booking, transparent rates, and on-time delivery across Bali.
-        </p>
-        <div className="flex max-md:flex-col gap-[18px] lg:mt-[24px] mt-[12px]">
-          <PrimaryButton
-            href={"/rent"}
-            text="Rent Your Bike"
-            logo={true}
-            variant="primary"
-          />
-          <PrimaryButton href={"/rent"} text="Contact Us" variant="secondary" />
+      <section className="h-screen flex flex-col justify-center items-start relative lg:gap-[24px] gap-3">
+        <GalleryHero />
+        <div className="flex flex-col z-50 padding-container">
+          <span className="geist-mono-headline text-white">
+            Rent anytime with 24-hour pickup and return
+          </span>
+          <h1 className="geist-sans-cta-headline text-white max-w-[739px]">
+            Quality motorbikes, fair prices, and reliable service for your Bali
+            adventure.
+          </h1>
+          <p className="paragraph text-white max-w-[400px] lg:mt-[24px] mt-[12px]">
+            Nyoman Bali Rental offers daily and long term motorbike rentals. You
+            get easy booking, transparent rates, and on-time delivery across
+            Bali.
+          </p>
+          <div className="flex max-md:flex-col gap-[18px] lg:mt-[24px] mt-[12px]">
+            <PrimaryButton
+              href={"/rent"}
+              text="Rent Your Bike"
+              logo={true}
+              variant="primary"
+            />
+            <PrimaryButton
+              href={"/rent"}
+              text="Contact Us"
+              variant="secondary"
+            />
+          </div>
         </div>
       </section>
       <section className="padding-container py-[63px] flex flex-col max-w-full justify-center bg-black">
@@ -53,11 +63,16 @@ export default function Home() {
           </p>
         </div>
         <div className="grid lg:grid-cols-2 grid-cols-1 gap-y-5 gap-x-5 lg:mt-[126px] mt-[63px]">
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
+          {vehicles.slice(0, 4).map((vehicle, idx) => (
+            <ProductCard
+              key={idx}
+              cc={vehicle.cc}
+              images={vehicle.images}
+              name={vehicle.name}
+              price={vehicle.price}
+              type={vehicle.type}
+            />
+          ))}
         </div>
         <div className="flex justify-between lg:mt-[65px] mt-[32px]">
           <p className="paragraph max-w-[379px]">
@@ -75,7 +90,7 @@ export default function Home() {
       </section>
       <section
         id="about"
-        className="flex justify-between bg-[url('/background.png')] bg-cover h-[600px]"
+        className="flex justify-between bg-[url('/background.png')] bg-cover h-[600px] mt-[100px]"
       >
         <div className="flex padding-container justify-between py-[80px] w-full">
           <div className="flex flex-col gap-6 w-full">

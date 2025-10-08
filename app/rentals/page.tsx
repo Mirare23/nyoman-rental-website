@@ -1,5 +1,6 @@
 import PrimaryButton from "@/components/button";
 import ProductCard from "@/components/ProductCard";
+import { vehicles } from "@/constants/vehicle";
 import React from "react";
 
 const page = () => {
@@ -18,14 +19,19 @@ const page = () => {
           </div>
         </div>
         <div className="grid lg:grid-cols-2 xl:grid-cols-3 grid-cols-1 gap-y-5 gap-x-5 lg:mt-[126px] mt-[63px]">
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
-          <ProductCard />
+          {vehicles.map((vehicle, idx) => (
+            <ProductCard
+              key={idx}
+              cc={vehicle.cc}
+              images={vehicle.images}
+              name={vehicle.name}
+              price={vehicle.price}
+              type={vehicle.type}
+            />
+          ))}
         </div>
       </section>
-      <section className="flex justify-between bg-[url('/background.png')] bg-cover h-[600px]">
+      <section className="flex justify-between bg-[url('/background.png')] bg-cover h-[600px] mt-[100px]">
         <div className="flex padding-container justify-between py-[80px] w-full">
           <div className="flex flex-col gap-6 w-full">
             <h2 className="geist-mono-headline text-white">About Us</h2>

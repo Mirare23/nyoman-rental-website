@@ -1,36 +1,71 @@
+"use client";
 import React from "react";
 import Image from "next/image";
+import "swiper/css";
 import PrimaryButton from "@/components/button";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-const ProductCard = () => {
+type ProductCardProps = {
+  name: string;
+  type: string;
+  cc: number;
+  price: { price: number; unit: string }[];
+  images: string[];
+};
+
+const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
+  const formattedPrice = (price: number) => {
+    return price / 1000;
+  };
+
   return (
     <article className="flex flex-col gap-[12px] p-6 bg-[#F2F2F2] rounded-[30px]">
       <div className="flex justify-between items-center">
-        <h3 className="card-title">Scoopy</h3>
-        <span className="max-lg:text-sm">Matic / 110 cc</span>
+        <h3 className="card-title">{name}</h3>
+        <span className="max-lg:text-sm">
+          {type} / {cc} cc
+        </span>
       </div>
       <div className="flex justify-center items-center">
-        <Image
-          src="/scoopy.png"
-          alt="Scoopy"
-          width={600}
-          height={400}
-          className="w-[374px] h-[281px]"
-        />
+        <Swiper
+          modules={[Navigation, Pagination]}
+          navigation={{ enabled: true }}
+          pagination={{ clickable: true }}
+          slidesPerView={1}
+          allowTouchMove={false}
+          simulateTouch={false}
+          noSwiping={true}
+          className="w-full max-w-[374px] h-[281px]"
+        >
+          {images.map((src, idx) => (
+            <SwiperSlide key={idx} className="flex justify-center items-center">
+              <Image
+                src={
+                  src ||
+                  "/placeholder.svg?height=281&width=374&query=bike%20product%20image"
+                }
+                alt={`${name} image ${idx + 1}`}
+                width={700}
+                height={400}
+                className="max-w-[374px] h-[281px] object-contain"
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
       <div className="flex justify-between max-lg:flex-wrap gap-[12px]">
-        <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
-          <span className="card-price">Rp.100K</span>
-          <span className="max-lg:text-sm">Daily</span>
-        </div>
-        <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
-          <span className="card-price">Rp.100K</span>
-          <span className="max-lg:text-sm">Daily</span>
-        </div>
-        <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
-          <span className="card-price">Rp.100K</span>
-          <span className="max-lg:text-sm">Daily</span>
-        </div>
+        {price.map((p, idx) => (
+          <div
+            className="flex flex-col bg-white p-3 rounded-[6px] w-full"
+            key={p.unit + idx}
+          >
+            <span className="card-price">Rp.{formattedPrice(p.price)}K</span>
+            <span className="max-lg:text-sm">{p.unit}</span>
+          </div>
+        ))}
       </div>
       <PrimaryButton
         logo={false}
