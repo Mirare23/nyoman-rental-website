@@ -123,27 +123,27 @@
 
 @layer components {
   .geist-mono-headline {
-    @apply font-mono text-base font-medium uppercase;
+    @apply font-mono lg:text-base text-sm  font-medium uppercase;
   }
 
   .geist-sans-cta-headline {
-    @apply font-sans lg:text-[64px] lg:leading-[70.4px] lg:tracking-[-1.92px];
+    @apply font-sans lg:text-[64px] lg:leading-[70.4px] lg:tracking-[-1.92px] text-3xl;
   }
 
   .geist-sans-headline {
-    @apply font-sans lg:text-5xl;
+    @apply font-sans text-3xl lg:text-5xl;
   }
 
   .paragraph {
-    @apply font-sans text-base;
+    @apply font-sans text-base sm:text-sm;
   }
 
   .card-title {
-    @apply font-sans text-4xl;
+    @apply font-sans text-4xl max-lg:text-2xl;
   }
 
   .card-price {
-    @apply font-sans text-2xl font-medium;
+    @apply font-sans text-2xl max-lg:text-xl font-medium;
   }
 
   .footer-link-headline {

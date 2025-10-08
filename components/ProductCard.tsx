@@ -4,10 +4,10 @@ import PrimaryButton from "@/components/button";
 
 const ProductCard = () => {
   return (
-    <article className="flex flex-col gap-[12px] p-6 max-w-[562px] bg-[#F2F2F2] rounded-[30px]">
+    <article className="flex flex-col gap-[12px] p-6 bg-[#F2F2F2] rounded-[30px]">
       <div className="flex justify-between items-center">
         <h3 className="card-title">Scoopy</h3>
-        <span>Matic / 110 cc</span>
+        <span className="max-lg:text-sm">Matic / 110 cc</span>
       </div>
       <div className="flex justify-center items-center">
         <Image
@@ -18,18 +18,18 @@ const ProductCard = () => {
           className="w-[374px] h-[281px]"
         />
       </div>
-      <div className="flex justify-between gap-[12px]">
+      <div className="flex justify-between max-lg:flex-wrap gap-[12px]">
         <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
           <span className="card-price">Rp.100K</span>
-          <span>Daily</span>
+          <span className="max-lg:text-sm">Daily</span>
         </div>
         <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
           <span className="card-price">Rp.100K</span>
-          <span>Daily</span>
+          <span className="max-lg:text-sm">Daily</span>
         </div>
         <div className="flex flex-col bg-white p-3 rounded-[6px] w-full">
           <span className="card-price">Rp.100K</span>
-          <span>Daily</span>
+          <span className="max-lg:text-sm">Daily</span>
         </div>
       </div>
       <PrimaryButton

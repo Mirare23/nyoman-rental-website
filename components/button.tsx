@@ -35,7 +35,7 @@ const PrimaryButton = ({
         )}
       >
         {text}
-        {variant === "primary" || (logo && <ArrowRight size={16} />)}
+        {variant === "primary" && logo !== false && <ArrowRight size={16} />}
       </Button>
     </Link>
   );
