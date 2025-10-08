@@ -20,7 +20,6 @@ const GalleryHero = () => {
       alt: "Gallery image 3",
     },
   ];
-  const overlayOpacity = 0.4; // Adjust the opacity value as needed (0 to 1)
   return (
     <div
       className="absolute inset-0 z-0 pointer-events-none"
@@ -49,10 +48,7 @@ const GalleryHero = () => {
       </Swiper>
 
       {/* overlay for readability */}
-      <div
-        className="absolute inset-0"
-        style={{ backgroundColor: `rgba(0,0,0,${overlayOpacity})` }}
-      />
+      <div className="absolute inset-0 bg-black/40 z-50 " />
     </div>
   );
 };
