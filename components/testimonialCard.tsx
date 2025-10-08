@@ -21,7 +21,7 @@ const TestimonialCard = ({
           <Stars key={index} />
         ))}
       </div>
-      <p className="text-white paragraph">"{testimonial}"</p>
+      <p className="text-white paragraph">&quot;{testimonial}&quot;</p>
       <div className="inline-flex gap-[12px]">
         <h3 className="text-white paragraph">{name}</h3>
         <span className="text-white/50 paragraph">{role}</span>
