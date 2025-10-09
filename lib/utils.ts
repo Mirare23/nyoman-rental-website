@@ -7,9 +7,9 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function generateWhatsappLink() {
-  return `https://wa.me/${siteConfig.whatsapp}?text=Halo%20Nyoman%20Bali%20Rental,%20saya%20ingin%20bertanya%20tentang%20layanan%20rental%20mobil.`;
+  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20ask%20about%20your%20car%20rental%20services.`;
 }
 
 export function generateCarWhatsappLink(carName: string) {
-  return `https://wa.me/${siteConfig.whatsapp}?text=Halo%20Nyoman%20Bali%20Rental,%20saya%20ingin%20menyewa%20motor%20${carName}.`;
+  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20rent%20a%20motorbike%20${carName}.`;
 }

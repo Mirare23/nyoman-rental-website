@@ -3,6 +3,7 @@ import PrimaryButton from "@/components/button";
 import NavbarMobile from "@/components/NavbarMobile";
 import { links } from "@/constants/siteConfig";
 import useScrollY from "@/hooks/useScroll";
+import { generateWhatsappLink } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,7 +62,7 @@ const Navbar = () => {
             })}
           </ul>
           <PrimaryButton
-            href="/contact"
+            href={generateWhatsappLink()}
             text="Contact Us"
             className="max-md:hidden"
             logo={false}
