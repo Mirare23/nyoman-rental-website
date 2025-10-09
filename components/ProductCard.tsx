@@ -13,7 +13,7 @@ type ProductCardProps = {
   name: string;
   type: string;
   cc: number;
-  price: { price: number; unit: string }[];
+  price: { price: number; unit: string; usd: number }[];
   images: string[];
 };
 
@@ -57,13 +57,16 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
           ))}
         </Swiper>
       </div>
-      <div className="flex justify-between max-lg:flex-wrap gap-[12px]">
+      <div className="flex flex-col gap-[6px]">
         {price.map((p, idx) => (
           <div
-            className="flex flex-col bg-white p-3 rounded-[6px] w-full"
+            className="flex gap-3 bg-white p-3 rounded-[6px] w-full"
             key={p.unit + idx}
           >
-            <span className="card-price">Rp.{formattedPrice(p.price)}K</span>
+            <div className="flex flex-col ">
+              <span className="card-price">Rp.{formattedPrice(p.price)}K</span>
+              <span className="max-lg:text-sm text-black/60">${p.usd}</span>
+            </div>
             <span className="max-lg:text-sm">{p.unit}</span>
           </div>
         ))}
