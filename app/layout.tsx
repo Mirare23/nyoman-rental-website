@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/navbar2";
 import Footer from "@/components/footer";
 import WhatsappButton from "@/components/WhatsappButton";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,6 +35,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsappButton />
+        <GoogleTagManager gtmId="GTM-NWQR77N9" />
       </body>
     </html>
   );
