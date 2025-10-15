@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function generateWhatsappLink() {
-  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20ask%20about%20your%20car%20rental%20services.`;
+  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20ask%20about%20your%20rental%20services.`;
 }
 
 export function generateCarWhatsappLink(carName: string) {
