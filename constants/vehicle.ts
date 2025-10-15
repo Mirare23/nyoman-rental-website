@@ -49,7 +49,7 @@ export const vehicles = [
       { price: 600000, unit: "Weekly", usd: 40 },
       { price: 1500000, unit: "Monthly", usd: 100 },
     ],
-    images: ["/images/scoopy.png"],
+    images: ["/images/scoopy1.png", "/images/scoopy2.png"],
   },
   {
     name: "Vario 125",
