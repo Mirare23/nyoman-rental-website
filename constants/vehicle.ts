@@ -36,7 +36,7 @@ export const vehicles = [
     price: [
       { price: 275000, unit: "Daily", usd: 18 },
       { price: 1900000, unit: "Weekly", usd: 127 },
-      { price: 4000000, unit: "Monthly", usd: 267 },
+      { price: 4500000, unit: "Monthly", usd: 267 },
     ],
     images: ["/images/xmax2.png"],
   },
