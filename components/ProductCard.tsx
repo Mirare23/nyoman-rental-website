@@ -13,7 +13,7 @@ type ProductCardProps = {
   name: string;
   type: string;
   cc: number;
-  price: { price: number; unit: string; usd: number }[];
+  price: { price: number; price2?: number; unit: string; usd: number }[];
   images: string[];
 };
 
@@ -64,7 +64,10 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
             key={p.unit + idx}
           >
             <div className="flex flex-col ">
-              <span className="card-price">Rp.{formattedPrice(p.price)}K</span>
+              <span className="card-price">
+                Rp.{formattedPrice(p.price)}K{" "}
+                {p.price2 ? `- Rp.${formattedPrice(p.price2)}K` : ""}
+              </span>
               <span className="max-lg:text-sm text-black/60">${p.usd}</span>
             </div>
             <span className="max-lg:text-sm">{p.unit}</span>

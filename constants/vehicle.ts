@@ -6,7 +6,7 @@ export const vehicles = [
     price: [
       { price: 150000, unit: "Daily", usd: 10 },
       { price: 900000, unit: "Weekly", usd: 60 },
-      { price: 2200000, unit: "Monthly", usd: 147 },
+      { price: 2500000, unit: "Monthly", usd: 167 },
     ],
     images: [
       "/images/allnewnmax2.png",
@@ -34,9 +34,9 @@ export const vehicles = [
     type: "Matic",
     cc: 250,
     price: [
-      { price: 275000, unit: "Daily", usd: 18 },
-      { price: 1900000, unit: "Weekly", usd: 127 },
-      { price: 4500000, unit: "Monthly", usd: 267 },
+      { price: 300000, unit: "Daily", usd: 20 },
+      { price: 2000000, unit: "Weekly", usd: 133 },
+      { price: 4500000, price2: 5000000, unit: "Monthly", usd: 300 },
     ],
     images: ["/images/xmax2.png"],
   },
@@ -45,7 +45,7 @@ export const vehicles = [
     type: "Matic",
     cc: 110,
     price: [
-      { price: 100000, unit: "Daily", usd: 7 },
+      { price: 120000, unit: "Daily", usd: 8 },
       { price: 600000, unit: "Weekly", usd: 40 },
       { price: 1500000, unit: "Monthly", usd: 100 },
     ],
@@ -56,7 +56,7 @@ export const vehicles = [
     type: "Matic",
     cc: 125,
     price: [
-      { price: 100000, unit: "Daily", usd: 7 },
+      { price: 120000, unit: "Daily", usd: 8 },
       { price: 600000, unit: "Weekly", usd: 40 },
       { price: 1500000, unit: "Monthly", usd: 100 },
     ],
