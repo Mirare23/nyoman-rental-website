@@ -46,7 +46,7 @@ export const vehicles = [
     cc: 110,
     price: [
       { price: 120000, unit: "Daily", usd: 8 },
-      { price: 600000, unit: "Weekly", usd: 40 },
+      { price: 700000, unit: "Weekly", usd: 40 },
       { price: 1500000, unit: "Monthly", usd: 100 },
     ],
     images: ["/images/scoopy1.png", "/images/scoopy2.png"],
@@ -57,7 +57,7 @@ export const vehicles = [
     cc: 125,
     price: [
       { price: 120000, unit: "Daily", usd: 8 },
-      { price: 600000, unit: "Weekly", usd: 40 },
+      { price: 700000, unit: "Weekly", usd: 40 },
       { price: 1500000, unit: "Monthly", usd: 100 },
     ],
     images: ["/images/vario125.png"],
