@@ -4,7 +4,6 @@ import ProductCard from "@/components/ProductCard";
 import TestimonialSwiper from "@/components/TestimonialSwiper";
 import { Button } from "@/components/ui/button";
 import { vehicles } from "@/constants/vehicle";
-import { generateWhatsappLink } from "@/lib/utils";
 import WhatsappWrapper from "@/lib/whatsappWrapper";
 
 export default function Home() {

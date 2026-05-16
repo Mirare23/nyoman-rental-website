@@ -2,12 +2,10 @@
 import React from "react";
 import Image from "next/image";
 import "swiper/css";
-import PrimaryButton from "@/components/button";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { generateCarWhatsappLink } from "@/lib/utils";
 import WhatsappWrapper from "@/lib/whatsappWrapper";
 import { Button } from "@/components/ui/button";
 

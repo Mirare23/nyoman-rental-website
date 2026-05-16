@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { generateWhatsappLink } from "@/lib/utils";
 import WhatsappWrapper from "@/lib/whatsappWrapper";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 
 const WhatsappButton = () => {

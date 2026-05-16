@@ -1,10 +1,8 @@
 "use client";
-import PrimaryButton from "@/components/button";
 import NavbarMobile from "@/components/NavbarMobile";
 import { Button } from "@/components/ui/button";
 import { links } from "@/constants/siteConfig";
 import useScrollY from "@/hooks/useScroll";
-import { generateWhatsappLink } from "@/lib/utils";
 import WhatsappWrapper from "@/lib/whatsappWrapper";
 import Image from "next/image";
 import Link from "next/link";

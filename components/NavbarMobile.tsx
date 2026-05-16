@@ -11,8 +11,6 @@ import { Menu } from "lucide-react";
 import { links } from "@/constants/siteConfig";
 import { usePathname } from "next/navigation";
 import useScrollY from "@/hooks/useScroll";
-import PrimaryButton from "@/components/button";
-import { generateWhatsappLink } from "@/lib/utils";
 import WhatsappWrapper from "@/lib/whatsappWrapper";
 
 const NavbarMobile = () => {
