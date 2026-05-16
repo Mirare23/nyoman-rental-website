@@ -1,9 +1,11 @@
 "use client";
 import PrimaryButton from "@/components/button";
 import NavbarMobile from "@/components/NavbarMobile";
+import { Button } from "@/components/ui/button";
 import { links } from "@/constants/siteConfig";
 import useScrollY from "@/hooks/useScroll";
 import { generateWhatsappLink } from "@/lib/utils";
+import WhatsappWrapper from "@/lib/whatsappWrapper";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,19 +63,20 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <PrimaryButton
-            href={generateWhatsappLink()}
-            text="Contact Us"
-            className="max-md:hidden"
-            logo={false}
-            variant={
-              pathname === "/"
-                ? scroll > 0
-                  ? "primary" // Home + scrolled
-                  : "secondary" // Home + non-scrolled
-                : "primary" // Rental or any other page
-            }
-          />
+          <WhatsappWrapper asChild>
+            <Button
+              className="max-md:hidden"
+              variant={
+                pathname === "/"
+                  ? scroll > 0
+                    ? "default" // Home + scrolled
+                    : "secondary" // Home + non-scrolled
+                  : "default" // Rental or any other page
+              }
+            >
+              Contact Us
+            </Button>
+          </WhatsappWrapper>
 
           <NavbarMobile />
         </div>

@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import useScrollY from "@/hooks/useScroll";
 import PrimaryButton from "@/components/button";
 import { generateWhatsappLink } from "@/lib/utils";
+import WhatsappWrapper from "@/lib/whatsappWrapper";
 
 const NavbarMobile = () => {
   const pathname = usePathname();
@@ -49,13 +50,11 @@ const NavbarMobile = () => {
             </li>
           ))}
         </ul>
-        <PrimaryButton
-          href={generateWhatsappLink()}
-          text="Contact Us"
-          logo={false}
-          className="ms-4"
-          variant="primary"
-        />
+        <WhatsappWrapper asChild>
+          <Button className="max-md:hidden" variant={"default"}>
+            Contact Us
+          </Button>
+        </WhatsappWrapper>
       </SheetContent>
     </Sheet>
   );

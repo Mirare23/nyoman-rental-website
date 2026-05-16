@@ -2,8 +2,10 @@ import PrimaryButton from "@/components/button";
 import GalleryHero from "@/components/GalleryHero";
 import ProductCard from "@/components/ProductCard";
 import TestimonialSwiper from "@/components/TestimonialSwiper";
+import { Button } from "@/components/ui/button";
 import { vehicles } from "@/constants/vehicle";
 import { generateWhatsappLink } from "@/lib/utils";
+import WhatsappWrapper from "@/lib/whatsappWrapper";
 
 export default function Home() {
   return (
@@ -30,11 +32,9 @@ export default function Home() {
               logo={true}
               variant="primary"
             />
-            <PrimaryButton
-              href={generateWhatsappLink()}
-              text="Contact Us"
-              variant="secondary"
-            />
+            <WhatsappWrapper asChild>
+              <Button variant="secondary">Contact Us</Button>
+            </WhatsappWrapper>
           </div>
         </div>
       </section>
@@ -109,13 +109,9 @@ export default function Home() {
               customer support, you get a smooth experience wherever you ride in
               Bali.
             </p>
-            <PrimaryButton
-              href={generateWhatsappLink()}
-              className="self-start"
-              text="Contact Us"
-              logo={false}
-              variant="primary"
-            />
+            <WhatsappWrapper asChild>
+              <Button variant="secondary">Contact Us</Button>
+            </WhatsappWrapper>
           </div>
         </div>
       </section>

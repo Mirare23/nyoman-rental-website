@@ -6,10 +6,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function generateWhatsappLink() {
-  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20ask%20about%20your%20rental%20services.`;
-}
-
-export function generateCarWhatsappLink(carName: string) {
-  return `https://wa.me/${siteConfig.whatsapp}?text=Hello%20Nyoman%20Bali%20Rental,%20I%20would%20like%20to%20rent%20a%20motorbike%20${carName}.`;
+export function generateWhatsappLink(cars?: string, refCode?: string) {
+  const phoneNumber = "628558766674"; // Ganti dengan nomor WhatsApp tujuan
+  const message = cars
+    ? `Refcode: ${refCode || "No Refcode"} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in: ${cars}`
+    : `Refcode: ${refCode || "No Refcode"} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in your services.`;
+  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }

@@ -8,6 +8,8 @@ import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { generateCarWhatsappLink } from "@/lib/utils";
+import WhatsappWrapper from "@/lib/whatsappWrapper";
+import { Button } from "@/components/ui/button";
 
 type ProductCardProps = {
   name: string;
@@ -74,13 +76,9 @@ const ProductCard = ({ name, type, cc, price, images }: ProductCardProps) => {
           </div>
         ))}
       </div>
-      <PrimaryButton
-        logo={false}
-        href={generateCarWhatsappLink(name)}
-        variant="primary"
-        size="full"
-        text="Rent This Bike"
-      />
+      <WhatsappWrapper asChild cars={name}>
+        <Button>Rent This Bike</Button>
+      </WhatsappWrapper>
     </article>
   );
 };
