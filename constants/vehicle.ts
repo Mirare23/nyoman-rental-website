@@ -27,6 +27,7 @@ export const vehicles = [
       "/images/nmaxneo.png",
       "/images/nmaxneo2.png",
       "/images/nmaxneo3.png",
+      "/images/nmaxneo-biru.png",
     ],
   },
   {
@@ -38,7 +39,12 @@ export const vehicles = [
       { price: 2000000, unit: "Weekly", usd: 133 },
       { price: 4500000, price2: 5000000, unit: "Monthly", usd: 300 },
     ],
-    images: ["/images/xmax2.png"],
+    images: [
+      "/images/xmax2.png",
+      "/images/xmax-abu.png",
+      "/images/xmax-biru-terang.png",
+      "/images/xmax-hitam.png",
+    ],
   },
   {
     name: "Scoopy",
@@ -90,6 +96,10 @@ export const vehicles = [
       "/images/filano2.png",
       "/images/filano3.png",
       "/images/filano4.png",
+      "/images/filano-biru.png",
+      "/images/filano-biru2.png",
+      "/images/filano-putih.png",
+      "/images/filano-tosca.png",
     ],
   },
   {
@@ -112,6 +122,11 @@ export const vehicles = [
       { price: 1000000, unit: "Weekly", usd: 67 },
       { price: 2500000, unit: "Monthly", usd: 167 },
     ],
-    images: ["/images/adv.png", "/images/adv2.png"],
+    images: [
+      "/images/adv.png",
+      "/images/adv2.png",
+      "/images/adv-cream.png",
+      "/images/adv-hijau.png",
+    ],
   },
 ];
