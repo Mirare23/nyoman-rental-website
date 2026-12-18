@@ -124,7 +124,6 @@ export const vehicles = [
     ],
     images: [
       "/images/adv.png",
-      "/images/adv2.png",
       "/images/adv-cream.png",
       "/images/adv-hijau.png",
     ],
