@@ -47,7 +47,7 @@ export default function WhatsappWrapper({
     logWhatsAppClick(gclid, wbraid, gbraid, refCode);
 
     window.dataLayer = window.dataLayer || [];
-    window.open(generateWhatsappLink(cars, refCode), "_blank");
+    window.open(generateWhatsappLink(cars, refCode, !!gclid), "_blank");
     window.dataLayer.push({
       event: "window_opened",
       opened_url: "https://wa.me",

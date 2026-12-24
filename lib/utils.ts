@@ -5,10 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function generateWhatsappLink(cars?: string, refCode?: string) {
+export function generateWhatsappLink(
+  cars?: string,
+  refCode?: string,
+  isAds: boolean = false,
+) {
   const phoneNumber = "628558766674"; // Ganti dengan nomor WhatsApp tujuan
+  const ref = `${refCode || "No Refcode"}${isAds ? " - Ads" : ""}`;
   const message = cars
-    ? `Refcode: ${refCode || "No Refcode"} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in: ${cars}`
-    : `Refcode: ${refCode || "No Refcode"} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in your services.`;
+    ? `Refcode: ${ref} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in: ${cars}`
+    : `Refcode: ${ref} (Please dont delete this) \n\n Halo Nyoman Rental, Im Intersted in your services.`;
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
