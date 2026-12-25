@@ -4,22 +4,22 @@ import { GoogleSpreadsheet } from "google-spreadsheet";
 import { JWT } from "google-auth-library";
 
 function getFormattedDate(date: Date = new Date()): string {
-  // Helper function to add a leading zero.
-  // We type 'num' as a number and explicitly return a string.
-  const pad = (num: number): string => (num < 10 ? "0" + num : String(num));
+  // Always use Bali time (WITA), whatever timezone the server runs in (Vercel is UTC).
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Makassar",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((part) => part.type === type)?.value ?? "";
 
-  // Date parts
-  const MM = pad(date.getMonth() + 1); // JavaScript months are 0-indexed
-  const dd = pad(date.getDate());
-  const yyyy = date.getFullYear();
-
-  // Time parts
-  const HH = pad(date.getHours());
-  const mm = pad(date.getMinutes());
-  const ss = pad(date.getSeconds());
-
-  // Combine them into the exact format requested
-  return `${MM}/${dd}/${yyyy} ${HH}:${mm}:${ss}`;
+  // MM/dd/yyyy HH:mm:ss
+  return `${get("month")}/${get("day")}/${get("year")} ${get("hour")}:${get("minute")}:${get("second")}`;
 }
 
 // Example usage:
