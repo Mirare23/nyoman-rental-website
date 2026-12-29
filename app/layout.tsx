@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar2";
 import Footer from "@/components/footer";
 import WhatsappButton from "@/components/WhatsappButton";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 
 const geistSans = Geist({
@@ -39,6 +40,7 @@ export default function RootLayout({
           <WhatsappButton />
           <GoogleTagManager gtmId="GTM-NWQR77N9" />
         </Suspense>
+        <Analytics />
       </body>
     </html>
   );
